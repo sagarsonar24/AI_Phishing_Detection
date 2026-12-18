@@ -1,0 +1,2 @@
+feature,unique_values,variance,std_dev,zero_count,zero_percentage,most_common_value,dominant_percentage,is_constant,is_near_constant
+has_at_symbol,1,0.0,0.0,13970,100.0,0.0,100.0,True,True

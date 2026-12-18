@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phishing Website Detection</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <p class="eyebrow">CYBERSECURITY · MACHINE LEARNING</p>
+      <h1>Phishing Website Detection</h1>
+      <p class="sub">Analyze URL structure and classify potentially malicious links.</p>
+    </header>
+    <section class="panel">
+      <label for="url">Website URL</label>
+      <div class="input-row">
+        <input id="url" type="text" placeholder="https://example.com" autocomplete="off">
+        <button id="scan">Analyze URL</button>
+      </div>
+      <p class="hint">Use safe, known test URLs only. The app does not open the submitted website.</p>
+      <div id="status" role="status"></div>
+      <pre id="result" hidden></pre>
+    </section>
+    <footer>Educational prototype · Do not treat results as a guarantee of safety.</footer>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
