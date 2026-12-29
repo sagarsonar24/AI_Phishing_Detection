@@ -9,3 +9,6 @@ data/processed/*
 models/*
 !models/.gitkeep
 .pytest_cache/
+
+data/external/*
+!data/external/.gitkeep

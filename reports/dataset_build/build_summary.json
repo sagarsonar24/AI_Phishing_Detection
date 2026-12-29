@@ -1,0 +1,30 @@
+{
+  "output_file": "data\\processed\\combined_urls.csv",
+  "sha256": "10aaf40f309a5334be2510fb6c4c50af4a95bc077bc0690ba3243cafb17dbcf8",
+  "rows": 782860,
+  "phishing": 303775,
+  "legitimate": 479085,
+  "registered_domains": 375082,
+  "dropped_unusable_by_source": {
+    "phiusiil": {
+      "too_long": 8
+    },
+    "legitphish": {
+      "whitespace": 5,
+      "non_http_scheme": 1
+    },
+    "mendeley": {
+      "whitespace": 527,
+      "too_long": 15,
+      "non_http_scheme": 43,
+      "no_host": 2,
+      "unparseable": 1
+    }
+  },
+  "conflicting_label_urls_removed": 73,
+  "duplicates_removed": 58365,
+  "warnings": [
+    "'scheme https' differs a lot between classes (phishing 32.9% vs legitimate 100.0%). A model could learn this instead of phishing; consider using url_model.",
+    "'leading www.' differs a lot between classes (phishing 16.6% vs legitimate 99.8%). A model could learn this instead of phishing; consider using url_model."
+  ]
+}

@@ -1,0 +1,7 @@
+source,label,rows,pct_with_path,pct_with_query,pct_https,pct_www,median_url_length
+legitphish,0,429,91.84,8.86,99.3,34.03,50.0
+legitphish,1,61835,99.36,1.2,5.28,0.99,33.0
+mendeley,0,343858,85.5,13.37,100.0,99.81,53.0
+mendeley,1,144532,80.31,17.12,34.09,6.3,49.0
+phiusiil,0,134798,0.0,0.0,100.0,100.0,27.0
+phiusiil,1,97408,27.42,6.14,48.58,41.8,33.0
