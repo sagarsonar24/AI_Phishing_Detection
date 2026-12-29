@@ -23,14 +23,17 @@ import hashlib
 import json
 import re
 import sys
-from functools import lru_cache
 from pathlib import Path
-from urllib.parse import urlsplit
 
 import pandas as pd
-import tldextract
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))  # make the shared `phishtrap` package importable
+
+from phishtrap.urlnorm import (  # noqa: E402  (single source of truth for URL normalisation)
+    model_url, normalize_url, registered_domain,
+)
+
 EXTERNAL_DIR = ROOT / "data" / "external"
 OUT_FILE = ROOT / "data" / "processed" / "combined_urls.csv"
 REPORT_DIR = ROOT / "reports" / "dataset_build"
@@ -66,89 +69,6 @@ SOURCES: dict[str, dict] = {
 
 PHISH_WORDS = {"phishing", "phish", "malicious", "bad", "malware"}
 LEGIT_WORDS = {"legitimate", "legit", "benign", "good", "safe", "normal"}
-
-SCHEME_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.\-]*://")
-DEFAULT_PORTS = {"http": 80, "https": 443}
-MAX_URL_LEN = 2048
-
-# Private suffixes (workers.dev, appspot.com, github.io ...) count as suffixes, so
-# each tenant ("foo.workers.dev") is its own registered domain. Offline: no network.
-_EXTRACT = tldextract.TLDExtract(
-    suffix_list_urls=(), cache_dir=None, include_psl_private_domains=True
-)
-
-
-# --------------------------------------------------------------------------
-# URL normalisation (string processing only)
-# --------------------------------------------------------------------------
-def normalize_url(raw) -> tuple[dict | None, str | None]:
-    """Return (record, None) for a usable URL, or (None, reason) if dropped."""
-    if raw is None:
-        return None, "empty"
-    s = str(raw).strip().strip("\"'")
-    if not s or s.lower() == "nan":
-        return None, "empty"
-    if re.search(r"\s", s):
-        return None, "whitespace"
-    if len(s) > MAX_URL_LEN:
-        return None, "too_long"
-    if not SCHEME_RE.match(s):
-        if "://" in s:
-            return None, "bad_scheme"
-        s = "http://" + s  # scheme-less input: parse as http (see README note)
-
-    try:
-        parts = urlsplit(s)
-        host = parts.hostname
-        port = parts.port
-    except ValueError:
-        return None, "unparseable"
-
-    scheme = parts.scheme.lower()
-    if scheme not in DEFAULT_PORTS:
-        return None, "non_http_scheme"
-    host = (host or "").rstrip(".")
-    if not host:
-        return None, "no_host"
-
-    had_www = host.startswith("www.")
-    host_txt = f"[{host}]" if ":" in host else host  # IPv6 literal
-    port_txt = f":{port}" if port and port != DEFAULT_PORTS[scheme] else ""
-    userinfo = parts.netloc.rpartition("@")[0] if "@" in parts.netloc else ""
-    netloc = (f"{userinfo}@" if userinfo else "") + host_txt + port_txt
-
-    path = "" if parts.path == "/" else parts.path
-    query = parts.query
-    url = f"{scheme}://{netloc}{path}" + (f"?{query}" if query else "")
-
-    key_host = host[4:] if had_www else host
-    key = f"{key_host}{port_txt}{path}" + (f"?{query}" if query else "")
-
-    return {
-        "url": url,
-        "key": key,
-        "host": host,
-        "scheme": scheme,
-        "had_www": had_www,
-        "has_path": bool(path),
-        "has_query": bool(query),
-    }, None
-
-
-@lru_cache(maxsize=200_000)
-def registered_domain(host: str) -> str:
-    ext = _EXTRACT(host)
-    if hasattr(ext, "top_domain_under_public_suffix"):  # tldextract >= 5.3
-        value = ext.top_domain_under_public_suffix
-    else:
-        value = ext.registered_domain
-    return value or host  # IP addresses have no registered domain
-
-
-def model_url(url: str) -> str:
-    """URL without scheme and without a leading 'www.' (for leakage-safe features)."""
-    return re.sub(r"^https?://(www\.)?", "", url, flags=re.IGNORECASE)
-
 
 # --------------------------------------------------------------------------
 # Loading and label mapping
