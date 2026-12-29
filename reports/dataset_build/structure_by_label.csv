@@ -1,0 +1,3 @@
+label,rows,pct_with_path,pct_with_query,pct_https,pct_www,median_url_length
+0,479085,61.45,9.6,100.0,99.8,43.0
+1,303775,67.23,10.36,32.87,16.6,38.0
