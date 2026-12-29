@@ -9,3 +9,4 @@ torch>=2.2
 datasets>=2.18
 pandas>=2.0
 scikit-learn>=1.4
+tldextract>=5.1
