@@ -1,0 +1,43 @@
+{
+  "seed": 42,
+  "folds": 20,
+  "val_folds": 3,
+  "test_folds": 3,
+  "combined_file": "combined_urls.csv",
+  "combined_file_sha256": "10aaf40f309a5334be2510fb6c4c50af4a95bc077bc0690ba3243cafb17dbcf8",
+  "rows": 782860,
+  "registered_domains": 375082,
+  "overall_phishing_share_pct": 38.8,
+  "splits": {
+    "train": {
+      "rows": 547900,
+      "share_of_rows_pct": 69.99,
+      "phishing_share_pct": 38.81,
+      "registered_domains": 265615
+    },
+    "val": {
+      "rows": 117394,
+      "share_of_rows_pct": 15.0,
+      "phishing_share_pct": 38.81,
+      "registered_domains": 54794
+    },
+    "test": {
+      "rows": 117566,
+      "share_of_rows_pct": 15.02,
+      "phishing_share_pct": 38.75,
+      "registered_domains": 54673
+    }
+  },
+  "shared_registered_domains_between_splits": {
+    "train&val": 0,
+    "train&test": 0,
+    "val&test": 0
+  },
+  "largest_domains_rows": {
+    "wikipedia.org": 12997,
+    "youtube.com": 8664,
+    "facebook.com": 8279,
+    "google.com": 6634,
+    "weeblysite.com": 6205
+  }
+}
